@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaisaPlan AI — Smart Expense Coach</title>
+<meta name="description" content="Type expenses in plain English or Roman Urdu. PaisaPlan AI categorises them, tracks your budget and coaches you to save.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<header class="nav">
+  <div class="brand"><span class="logo">₨</span><div><strong>PaisaPlan AI</strong><small>Smart Expense Coach</small></div></div>
+  <div class="nav-actions">
+    <button class="btn ghost" id="sampleBtn">↺ Load sample month</button>
+    <button class="btn primary" id="exportBtn">Export CSV</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">DAY 6 · BUILDING IN PUBLIC</p>
+      <h1>Your money,<br><span>finally explained.</span></h1>
+      <p class="sub">Type an expense the way you'd say it — <em>“chai 150”</em>, <em>“petrol 2,500”</em>, <em>“bijli bill 8,400”</em> — and the AI coach categorises it, updates your budget and tells you where the money is leaking.</p>
+      <form class="addbar" id="addForm">
+        <input id="expenseInput" type="text" placeholder='Try: "biryani 650" or "rickshaw 300"' autocomplete="off">
+        <button class="btn primary big" type="submit">Add expense →</button>
+      </form>
+      <div class="chips">
+        <button class="chip" data-add="chai 150">☕ chai 150</button>
+        <button class="chip" data-add="petrol 2500">⛽ petrol 2,500</button>
+        <button class="chip" data-add="netflix 1100">🎬 netflix 1,100</button>
+        <button class="chip" data-add="dawai 850">💊 dawai 850</button>
+      </div>
+      <p class="toast" id="toast" role="status"></p>
+    </div>
+    <div class="score-card">
+      <p class="score-label">MONEY HEALTH SCORE</p>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 160 160" class="ring">
+          <circle cx="80" cy="80" r="68" class="ring-bg"/>
+          <circle cx="80" cy="80" r="68" class="ring-val" id="ringVal"/>
+        </svg>
+        <div class="ring-centre"><strong id="healthScore">–</strong><span>/ 100</span></div>
+      </div>
+      <p id="healthText" class="health-text"></p>
+      <div class="budget-row">
+        <label for="budgetRange">Monthly budget <strong id="budgetLabel"></strong></label>
+        <input type="range" id="budgetRange" min="20000" max="200000" step="5000" value="70000">
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Where it went</h2>
+      <div class="donut-wrap">
+        <svg viewBox="0 0 180 180" id="donut" class="donut"></svg>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <h3 class="mt">Budget by category</h3>
+      <div id="budgetBars"></div>
+    </div>
+
+    <div class="card coach">
+      <h2>🤖 AI Coach insights</h2>
+      <div id="insights"></div>
+      <div class="goal">
+        <h3>Savings goal planner</h3>
+        <label>Goal: <strong>₨100,000</strong> emergency fund</label>
+        <label for="saveRange">Save per month <strong id="saveLabel"></strong></label>
+        <input type="range" id="saveRange" min="2000" max="40000" step="1000" value="12000">
+        <p class="goal-out" id="goalOut"></p>
+      </div>
+    </div>
+
+    <div class="card txns">
+      <h2>Transactions <span class="count" id="txnCount"></span></h2>
+      <ul id="txnList"></ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="how-grid">
+      <div><span>1</span><h3>Say it naturally</h3><p>English or Roman Urdu — “khana 900”, “recharge 500”. Amount and item are parsed instantly.</p></div>
+      <div><span>2</span><h3>Auto-categorised</h3><p>A keyword engine sorts every expense into food, transport, bills, shopping and more.</p></div>
+      <div><span>3</span><h3>Coached, not judged</h3><p>Projection, leak detection and a savings plan — all computed live in your browser.</p></div>
+    </div>
+  </section>
+</main>
+<footer>Built by <a href="https://github.com/Sufyan2256462" target="_blank" rel="noopener">Muhammad Sufyan</a> · Day 6 of building in public · Data never leaves your browser</footer>
+<script src="script.js"></script>
+</body>
+</html>
